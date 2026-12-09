@@ -1,7 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const SUPPRESSION_REGEX = /(?:\/\/|\/\*[\s\S]*?)\b(?:eslint-disable(?:-next-line|-line)?|@ts-ignore|@ts-expect-error|@ts-nocheck)\b|\/\*\s*eslint-disable\b/
+const COMMENT_REGEX = /\/\/[^\n]*|\/\*[\s\S]*?\*\//g
+const SUPPRESSION_TOKEN_REGEX = /(?:eslint-disable(?:-next-line|-line)?|@ts-ignore|@ts-expect-error|@ts-nocheck)\b/
 const FIXED_ADDR_REGEX = /(?:https?:\/\/)?(?:localhost|127\.0\.0\.1):(?:4000|5173|5432)\b|\/tmp\/balcao\b/
 
 function walkTsFiles(dir, results = []) {
@@ -17,6 +18,12 @@ function walkTsFiles(dir, results = []) {
   return results
 }
 
+function hasSuppressionComment(content) {
+  const comments = content.match(COMMENT_REGEX)
+  if (!comments) return false
+  return comments.some((comment) => SUPPRESSION_TOKEN_REGEX.test(comment))
+}
+
 export function runCustomRules(repoRoot) {
   const violations = []
   const targets = [path.join(repoRoot, 'api', 'src'), path.join(repoRoot, 'web', 'src')]
@@ -26,7 +33,7 @@ export function runCustomRules(repoRoot) {
       const rel = path.relative(repoRoot, file).split(path.sep).join('/')
       const content = fs.readFileSync(file, 'utf8')
 
-      if (SUPPRESSION_REGEX.test(content)) {
+      if (hasSuppressionComment(content)) {
         violations.push({ rule: 'G11', target: rel })
       }
 
