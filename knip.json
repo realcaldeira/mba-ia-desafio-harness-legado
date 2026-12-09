@@ -1,15 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
-  "ignore": ["blackbox/**", "kit-gates/**", "docs/**"],
   "workspaces": {
     ".": {
       "entry": ["scripts/**/*.mjs", "eslint.env.config.mjs"],
-      "project": ["scripts/**/*.mjs", "*.mjs", "*.cjs"]
+      "project": ["scripts/**/*.mjs", "*.mjs"]
     },
-    "api": {
-      "entry": ["prisma/seed.ts"],
-      "project": ["src/**/*.ts", "prisma/**/*.ts", "test/**/*.ts"]
-    },
+    "api": {},
     "web": {
       "entry": ["src/main.tsx"],
       "project": ["src/**/*.{ts,tsx}"]
