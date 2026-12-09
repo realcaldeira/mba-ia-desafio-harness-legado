@@ -2,14 +2,15 @@ export function formatDate(iso: string) {
   return new Date(iso).toLocaleString('pt-BR')
 }
 
-export function formatCurrency(value: number) {
-  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-}
-
 export function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`
+}
+
+export function getErrorMessage(err: unknown): string {
+  if (err instanceof Error) return err.message
+  return 'Erro inesperado'
 }
 
 export const statusLabels: Record<string, string> = {
