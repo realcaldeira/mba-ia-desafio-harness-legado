@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT=$(git rev-parse --show-toplevel)
+cd "$REPO_ROOT"
+
+echo "Pre-commit: verificando tipos (G1) e lint (G2)..."
+node "$REPO_ROOT/scripts/gates.mjs" --only=G1,G2

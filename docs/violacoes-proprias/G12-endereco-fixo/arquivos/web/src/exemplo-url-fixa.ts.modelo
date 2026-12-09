@@ -1,0 +1,3 @@
+export function endpointFixo(): string {
+  return 'http://localhost:4000/api/health'
+}
