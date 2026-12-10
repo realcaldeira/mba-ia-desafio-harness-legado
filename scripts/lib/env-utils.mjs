@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import net from 'node:net'
@@ -53,6 +54,14 @@ export function isPidAlive(pid) {
   }
 }
 
+function isPostgresRunning(composeProject, repoRoot) {
+  const res = spawnSync('docker', ['compose', '-p', composeProject, 'ps', '-q', '--status', 'running', 'db'], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  })
+  return res.status === 0 && (res.stdout || '').trim().length > 0
+}
+
 function getInstanceMeta(repoRoot) {
   const realRoot = fs.realpathSync(repoRoot)
   const hash = crypto.createHash('sha256').update(realRoot).digest('hex').slice(0, 8)
@@ -79,16 +88,20 @@ async function prepare(repoRoot) {
   }
 
   const avoid = new Set()
+  const composeProject = existing.composeProject || meta.instanceId
 
+  const pgRunning = isPostgresRunning(composeProject, meta.realRoot)
   const apiAlive = isPidAlive(existing.apiPid)
   const workerAlive = isPidAlive(existing.workerPid)
   const webAlive = isPidAlive(existing.webPid)
 
   let pgPort = existing.pgPort
-  if (!(Number.isInteger(pgPort) && pgPort > 0)) {
-    pgPort = await allocatePort(avoid)
-  } else {
+  if (pgRunning && Number.isInteger(pgPort) && pgPort > 0) {
     avoid.add(pgPort)
+  } else if (Number.isInteger(pgPort) && pgPort > 0 && (await isPortFree(pgPort))) {
+    avoid.add(pgPort)
+  } else {
+    pgPort = await allocatePort(avoid)
   }
 
   let apiPort = existing.apiPort
@@ -113,10 +126,18 @@ async function prepare(repoRoot) {
     avoid.add(webPort)
   }
 
-  const result = {
+  const pgPortChanged = Boolean(existing.pgPort && existing.pgPort !== pgPort)
+  const apiPortChanged = Boolean(existing.apiPort && existing.apiPort !== apiPort)
+  const webPortChanged = Boolean(existing.webPort && existing.webPort !== webPort)
+
+  const restartApi = apiAlive && (pgPortChanged || webPortChanged)
+  const restartWorker = workerAlive && pgPortChanged
+  const restartWeb = webAlive && apiPortChanged
+
+  const persisted = {
     repoRoot: meta.realRoot,
     instanceId: meta.instanceId,
-    composeProject: existing.composeProject || meta.instanceId,
+    composeProject,
     dbName: existing.dbName || meta.instanceId,
     uploadDir: existing.uploadDir || meta.uploadDir,
     logDir: meta.logDir,
@@ -128,8 +149,8 @@ async function prepare(repoRoot) {
     webPid: webAlive ? existing.webPid : 0,
   }
 
-  fs.writeFileSync(meta.runtimeFile, JSON.stringify(result, null, 2))
-  process.stdout.write(JSON.stringify(result))
+  fs.writeFileSync(meta.runtimeFile, JSON.stringify(persisted, null, 2))
+  process.stdout.write(JSON.stringify({ ...persisted, restartApi, restartWorker, restartWeb }))
 }
 
 function updatePids(repoRoot, apiPid, workerPid, webPid) {

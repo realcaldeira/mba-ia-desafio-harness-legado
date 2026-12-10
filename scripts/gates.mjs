@@ -44,8 +44,13 @@ function localBin(name) {
 
 function checkG1() {
   const violations = []
-  for (const project of ['api/tsconfig.json', 'web/tsconfig.json']) {
-    const res = runCmd(localBin('tsc'), ['-p', project, '--noEmit', '--pretty', 'false'])
+  const targets = [
+    { project: 'api/tsconfig.json', bin: path.join(REPO_ROOT, 'api', 'node_modules', '.bin', 'tsc') },
+    { project: 'web/tsconfig.json', bin: path.join(REPO_ROOT, 'web', 'node_modules', '.bin', 'tsc') },
+  ]
+  for (const { project, bin } of targets) {
+    const tscBin = fs.existsSync(bin) ? bin : localBin('tsc')
+    const res = runCmd(tscBin, ['-p', project, '--noEmit', '--pretty', 'false'])
     const output = `${res.stdout || ''}\n${res.stderr || ''}`
     let matched = false
     for (const line of output.split(/\r?\n/)) {
@@ -72,8 +77,8 @@ function checkG2() {
     '0',
     '--format',
     'json',
-    'api/src',
-    'web/src',
+    'api',
+    'web',
   ])
 
   const raw = (res.stdout || '').trim()
@@ -172,6 +177,29 @@ function checkG5() {
   return violations
 }
 
+const SENTINELAS_DEPCRUISER = [
+  { rule: 'G4', pacote: '@prisma/client', de: /^api\/src\/repositories\//, para: /(^|\/)@prisma\/client(\/|$)/ },
+  { rule: 'G6', pacote: 'express', de: /^api\/src\/http\//, para: /(^|\/)node_modules\/(@types\/)?express(\/|$)/ },
+  { rule: 'G7', pacote: 'openai', de: /^api\/src\/integrations\//, para: /(^|\/)node_modules\/openai(\/|$)/ },
+]
+
+function checkSentinelas(modules) {
+  const violations = []
+  for (const s of SENTINELAS_DEPCRUISER) {
+    if (!shouldRun(s.rule)) continue
+    const visto = modules.some(
+      (m) => s.de.test(m.source) && (m.dependencies || []).some((d) => s.para.test(d.resolved || '')),
+    )
+    if (!visto) {
+      console.error(
+        `Aviso: o dependency-cruiser não viu nenhum import de ${s.pacote}; a configuração está cegando a ${s.rule}.`,
+      )
+      violations.push({ rule: s.rule, target: `.dependency-cruiser.cjs ${s.pacote}` })
+    }
+  }
+  return violations
+}
+
 function checkDepCruiser() {
   const violations = []
   const res = runCmd(localBin('depcruise'), [
@@ -180,7 +208,7 @@ function checkDepCruiser() {
     '--output-type',
     'json',
     'api/src',
-    'web/src',
+    'web',
   ])
 
   const raw = (res.stdout || '').trim()
@@ -205,6 +233,7 @@ function checkDepCruiser() {
       if (res.status !== 0 && violations.length === 0 && list.length > 0) {
         violations.push({ rule: 'G9', target: '.dependency-cruiser.cjs' })
       }
+      violations.push(...checkSentinelas(parsed.modules || []))
       return violations
     } catch {
       // fallback
@@ -215,6 +244,25 @@ function checkDepCruiser() {
     violations.push({ rule: 'G4', target: '.dependency-cruiser.cjs' })
   }
   return violations
+}
+
+const G10_DEPENDENCY_KEYS = ['dependencies', 'devDependencies', 'optionalPeerDependencies', 'unlisted']
+const G10_FILE_KEYS = [
+  'files',
+  'exports',
+  'nsExports',
+  'types',
+  'nsTypes',
+  'enumMembers',
+  'namespaceMembers',
+  'classMembers',
+  'duplicates',
+]
+
+function hasItems(value) {
+  if (Array.isArray(value)) return value.length > 0
+  if (value && typeof value === 'object') return Object.keys(value).length > 0
+  return false
 }
 
 function checkG10() {
@@ -235,22 +283,12 @@ function checkG10() {
         const fileRel = toRel(issue.file)
         if (!fileRel.startsWith('api/') && !fileRel.startsWith('web/')) continue
 
-        for (const dep of issue.dependencies || []) {
-          violations.push({ rule: 'G10', target: `${fileRel} ${dep.name}` })
+        for (const key of G10_DEPENDENCY_KEYS) {
+          for (const dep of issue[key] || []) {
+            violations.push({ rule: 'G10', target: `${fileRel} ${dep.name}` })
+          }
         }
-        for (const dep of issue.devDependencies || []) {
-          violations.push({ rule: 'G10', target: `${fileRel} ${dep.name}` })
-        }
-        for (const dep of issue.unlisted || []) {
-          violations.push({ rule: 'G10', target: `${fileRel} ${dep.name}` })
-        }
-        if (
-          (issue.files && issue.files.length > 0) ||
-          (issue.exports && issue.exports.length > 0) ||
-          (issue.types && issue.types.length > 0) ||
-          (issue.enumMembers && Object.keys(issue.enumMembers).length > 0) ||
-          (issue.duplicates && issue.duplicates.length > 0)
-        ) {
+        if (G10_FILE_KEYS.some((key) => hasItems(issue[key]))) {
           violations.push({ rule: 'G10', target: fileRel })
         }
       }

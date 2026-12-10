@@ -7,7 +7,7 @@ module.exports = {
       comment: 'api/src/http/ não pode importar @prisma/client nem api/src/repositories/',
       from: { path: '^api/src/http/' },
       to: {
-        path: '(^api/src/repositories/|(^|/)@prisma/client(/|$)|^@prisma/client(/|$))',
+        path: '(^api/src/repositories/|(^|/)@prisma/client(/|$)|(^|/)\\.prisma/client(/|$))',
       },
     },
     {
@@ -22,9 +22,9 @@ module.exports = {
     {
       name: 'G7',
       severity: 'error',
-      comment: 'openai só pode ser importado em api/src/integrations/',
+      comment: 'openai só pode ser importado em api/src/integrations/ (vale para api/ e web/)',
       from: {
-        path: '^api/src/',
+        path: '^(api|web)/',
         pathNot: '^api/src/integrations/',
       },
       to: {

@@ -53,6 +53,9 @@ WEB_PORT=$(read_field webPort)
 API_PID=$(read_field apiPid)
 WORKER_PID=$(read_field workerPid)
 WEB_PID=$(read_field webPid)
+RESTART_API=$(read_field restartApi)
+RESTART_WORKER=$(read_field restartWorker)
+RESTART_WEB=$(read_field restartWeb)
 
 DATABASE_URL="postgresql://balcao:balcao@127.0.0.1:${PG_PORT}/${DB_NAME}"
 DATABASE_URL_TEST="postgresql://balcao:balcao@127.0.0.1:${PG_PORT}/${DB_NAME}_test"
@@ -77,20 +80,45 @@ EOF
 echo "Subindo Postgres isolado (${COMPOSE_PROJECT}, porta ${PG_PORT}, banco ${DB_NAME})..."
 PG_PORT="$PG_PORT" POSTGRES_DB="$DB_NAME" docker compose -p "$COMPOSE_PROJECT" up -d
 
-for _ in $(seq 1 40); do
-  if PG_PORT="$PG_PORT" POSTGRES_DB="$DB_NAME" docker compose -p "$COMPOSE_PROJECT" exec -T db pg_isready -U balcao -d "$DB_NAME" >/dev/null 2>&1; then
+# Prontidão por TCP (-h 127.0.0.1), não pelo socket: num volume novo a imagem do Postgres sobe
+# primeiro um servidor temporário só no socket para criar o banco, derruba e sobe o definitivo.
+# Pelo socket a checagem passava no temporário e a migration caía na reinicialização.
+pg_pronto() {
+  PG_PORT="$PG_PORT" POSTGRES_DB="$DB_NAME" docker compose -p "$COMPOSE_PROJECT" exec -T db \
+    pg_isready -h 127.0.0.1 -U balcao -d "$DB_NAME" >/dev/null 2>&1
+}
+
+PG_OK=0
+for _ in $(seq 1 120); do
+  if pg_pronto; then
+    PG_OK=1
     break
   fi
   sleep 0.5
 done
 
-if ! PG_PORT="$PG_PORT" POSTGRES_DB="$DB_NAME" docker compose -p "$COMPOSE_PROJECT" exec -T db pg_isready -U balcao -d "$DB_NAME" >/dev/null 2>&1; then
+if [ "$PG_OK" -ne 1 ] || ! pg_pronto; then
   echo "Erro: Postgres não ficou pronto a tempo." >&2
   exit 1
 fi
 
 echo "Aplicando migrations e seed..."
 (cd "$REPO_ROOT/api" && npx prisma migrate deploy >/dev/null && npm run seed)
+
+if [ "$RESTART_API" = "true" ] && [ "$API_PID" -ne 0 ]; then
+  node "$REPO_ROOT/scripts/lib/proc.mjs" stop "$API_PID" || true
+  API_PID=0
+fi
+
+if [ "$RESTART_WORKER" = "true" ] && [ "$WORKER_PID" -ne 0 ]; then
+  node "$REPO_ROOT/scripts/lib/proc.mjs" stop "$WORKER_PID" || true
+  WORKER_PID=0
+fi
+
+if [ "$RESTART_WEB" = "true" ] && [ "$WEB_PID" -ne 0 ]; then
+  node "$REPO_ROOT/scripts/lib/proc.mjs" stop "$WEB_PID" || true
+  WEB_PID=0
+fi
 
 if [ "$API_PID" -eq 0 ] || ! node "$REPO_ROOT/scripts/lib/proc.mjs" alive "$API_PID"; then
   API_PID=$(node "$REPO_ROOT/scripts/lib/proc.mjs" start "$REPO_ROOT/api" "$LOG_DIR/api.log" npm run start)
@@ -101,7 +129,7 @@ if [ "$WORKER_PID" -eq 0 ] || ! node "$REPO_ROOT/scripts/lib/proc.mjs" alive "$W
 fi
 
 if [ "$WEB_PID" -eq 0 ] || ! node "$REPO_ROOT/scripts/lib/proc.mjs" alive "$WEB_PID"; then
-  WEB_PID=$(VITE_PORT="$WEB_PORT" node "$REPO_ROOT/scripts/lib/proc.mjs" start "$REPO_ROOT/web" "$LOG_DIR/web.log" npx vite --host localhost --port "$WEB_PORT")
+  WEB_PID=$(VITE_PORT="$WEB_PORT" node "$REPO_ROOT/scripts/lib/proc.mjs" start "$REPO_ROOT/web" "$LOG_DIR/web.log" ./node_modules/.bin/vite --host localhost --port "$WEB_PORT")
 fi
 
 node "$REPO_ROOT/scripts/lib/env-utils.mjs" update-pids "$REPO_ROOT" "$API_PID" "$WORKER_PID" "$WEB_PID"

@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { AppError } from '../domain/errors'
-import { CurrentUser, Ticket, TicketReply, TicketStats, formatTicketRef } from '../domain/ticket'
+import { CurrentUser, Ticket, TicketReply, TicketStats, UserRecord, formatTicketRef } from '../domain/ticket'
 import { ReplyRepository } from '../repositories/reply-repository'
 import { TicketFilter, TicketRepository, TicketUpdate } from '../repositories/ticket-repository'
+import { NewUser, UserRepository } from '../repositories/user-repository'
 import { TicketService } from './ticket-service'
 
 class FakeTicketRepository implements TicketRepository {
@@ -71,6 +72,31 @@ class FakeReplyRepository implements ReplyRepository {
   }
 }
 
+class FakeUserRepository implements UserRepository {
+  users: UserRecord[] = []
+
+  async findById(id: string) {
+    return this.users.find((u) => u.id === id) || null
+  }
+
+  async findByEmail(email: string) {
+    return this.users.find((u) => u.email === email) || null
+  }
+
+  async create(data: NewUser): Promise<UserRecord> {
+    const user: UserRecord = {
+      id: `u${this.users.length + 1}`,
+      name: data.name,
+      email: data.email,
+      passwordHash: data.passwordHash,
+      role: data.role ?? 'customer',
+      createdAt: new Date(),
+    }
+    this.users.push(user)
+    return user
+  }
+}
+
 const customer: CurrentUser = { id: 'c1', role: 'customer' }
 const otherCustomer: CurrentUser = { id: 'c2', role: 'customer' }
 const agent: CurrentUser = { id: 'a1', role: 'agent' }
@@ -94,12 +120,14 @@ async function expectAppError(promise: Promise<unknown>, status: number, code: s
 describe('TicketService', () => {
   let tickets: FakeTicketRepository
   let replies: FakeReplyRepository
+  let users: FakeUserRepository
   let service: TicketService
 
   beforeEach(() => {
     tickets = new FakeTicketRepository()
     replies = new FakeReplyRepository()
-    service = new TicketService(tickets, replies)
+    users = new FakeUserRepository()
+    service = new TicketService(tickets, replies, users)
   })
 
   const valid = { title: 'Problema no app', description: 'O aplicativo fecha sozinho ao abrir' }
@@ -196,5 +224,13 @@ describe('TicketService', () => {
 
   it('formata a referência do chamado', () => {
     expect(formatTicketRef({ id: 'abcdef123456', title: 'Teste' })).toBe('#abcdef12 (Teste)')
+  })
+
+  it('gera sugestão de resposta para atendente usando nome do cliente', async () => {
+    const createdCustomer = await users.create({ name: 'Carlos', email: 'carlos@x.com', passwordHash: 'hash' })
+    const ticket = await service.create({ id: createdCustomer.id, role: 'customer' }, valid)
+    const result = await service.suggestReply(agent, ticket.id)
+    expect(result.suggestion).toContain('Carlos')
+    expect(result.suggestion).toContain(valid.title)
   })
 })

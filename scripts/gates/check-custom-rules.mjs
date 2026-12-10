@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import ts from 'typescript'
 
-const COMMENT_REGEX = /\/\/[^\n]*|\/\*[\s\S]*?\*\//g
 const SUPPRESSION_TOKEN_REGEX = /(?:eslint-disable(?:-next-line|-line)?|@ts-ignore|@ts-expect-error|@ts-nocheck)\b/
 const FIXED_ADDR_REGEX = /(?:https?:\/\/)?(?:localhost|127\.0\.0\.1):(?:4000|5173|5432)\b|\/tmp\/balcao\b/
 
@@ -18,10 +18,22 @@ function walkTsFiles(dir, results = []) {
   return results
 }
 
-function hasSuppressionComment(content) {
-  const comments = content.match(COMMENT_REGEX)
-  if (!comments) return false
-  return comments.some((comment) => SUPPRESSION_TOKEN_REGEX.test(comment))
+function hasSuppressionComment(content, filePath) {
+  const variant = filePath.endsWith('.tsx') ? ts.LanguageVariant.TSX : ts.LanguageVariant.Standard
+  const scanner = ts.createScanner(ts.ScriptTarget.Latest, false, variant, content)
+  let token = scanner.scan()
+  while (token !== ts.SyntaxKind.EndOfFileToken) {
+    if (
+      token === ts.SyntaxKind.SingleLineCommentTrivia ||
+      token === ts.SyntaxKind.MultiLineCommentTrivia
+    ) {
+      if (SUPPRESSION_TOKEN_REGEX.test(scanner.getTokenText())) {
+        return true
+      }
+    }
+    token = scanner.scan()
+  }
+  return false
 }
 
 export function runCustomRules(repoRoot) {
@@ -33,7 +45,7 @@ export function runCustomRules(repoRoot) {
       const rel = path.relative(repoRoot, file).split(path.sep).join('/')
       const content = fs.readFileSync(file, 'utf8')
 
-      if (hasSuppressionComment(content)) {
+      if (hasSuppressionComment(content, rel)) {
         violations.push({ rule: 'G11', target: rel })
       }
 

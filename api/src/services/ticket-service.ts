@@ -26,7 +26,7 @@ export class TicketService {
   constructor(
     private tickets: TicketRepository,
     private replies: ReplyRepository,
-    private users?: UserRepository,
+    private users: UserRepository,
   ) {}
 
   async create(user: CurrentUser, input: unknown) {
@@ -112,7 +112,7 @@ export class TicketService {
       throw new AppError(403, 'forbidden', 'Só atendentes e admins podem pedir sugestão')
     }
     const ticket = await this.getById(user, id)
-    const customer = this.users ? await this.users.findById(ticket.customerId) : null
+    const customer = await this.users.findById(ticket.customerId)
     const customerName = customer ? customer.name : 'cliente'
     const suggestion = await suggestReplyWithAi({
       customerName,
