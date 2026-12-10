@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 740" width="1280" height="740">
+
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#132238"/>
+    </linearGradient>
+    <linearGradient id="cBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A3254"/>
+      <stop offset="100%" stop-color="#12233C"/>
+    </linearGradient>
+    <linearGradient id="cOrange" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#43230E"/>
+      <stop offset="100%" stop-color="#2B1609"/>
+    </linearGradient>
+    <linearGradient id="cGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F3528"/>
+      <stop offset="100%" stop-color="#0A241B"/>
+    </linearGradient>
+    <linearGradient id="cSlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#131B29"/>
+    </linearGradient>
+    <filter id="sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.38"/>
+    </filter>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F97316"/>
+    </marker>
+  </defs>
+
+<rect width="1280" height="740" rx="16" fill="url(#bg)"/>
+
+  <rect x="0" y="0" width="1280" height="82" fill="#0F172A" fill-opacity="0.9"/>
+  <line x1="0" y1="82" x2="1280" y2="82" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="30" y="19" width="108.4" height="22" rx="11" fill="#F97316" fill-opacity="0.16" stroke="#F97316" stroke-width="1"/>
+  <text x="84.2" y="34" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FB923C">GATES G1–G12</text>
+  <text x="152.4" y="36" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#F8FAFC">Balcão — Arquitetura em Camadas e Barreiras Automáticas</text>
+  <text x="30" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#94A3B8">kit-gates: 19/19 violações barradas · Sentinelas ativas no dependency-cruiser · Hook pre-commit (G1, G2)</text>
+
+<rect x="30" y="104" width="330" height="404" rx="14" fill="#0D192B" stroke="#3B82F6" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="48" y="128" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#60A5FA">FRONT-END · web/src/ (React + Vite)</text>
+<g filter="url(#sh)">
+  <rect x="48" y="144" width="294" height="84" rx="10" fill="url(#cBlue)" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="62" y="167" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#93C5FD">pages/ · components/ · utils/</text>
+<text x="62" y="187" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#E2E8F0">Login, Chamados, Novo Chamado,</text>
+<text x="62" y="202" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#E2E8F0">Detalhe com triagem e Estatísticas</text>
+</g>
+<g filter="url(#sh)">
+  <rect x="48" y="244" width="294" height="72" rx="10" fill="url(#cBlue)" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="62" y="267" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7DD3FC">api/ · domain/ticket.ts</text>
+<text x="62" y="287.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">Tipos próprios no front; consumo HTTP</text>
+<text x="62" y="301.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">Desacoplado de api/ (sem import type)</text>
+</g>
+<g filter="url(#sh)">
+  <rect x="48" y="332" width="294" height="76" rx="10" fill="url(#cOrange)" stroke="#F97316" stroke-width="1.3"/>
+<rect x="62" y="343" width="116.4" height="19" rx="5" fill="#7C2D12"/><text x="120.2" y="356" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FDBA74">G5 · ÚNICO PONTO</text>
+  <text x="62" y="381" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#FED7AA">web/src/config/env.ts</text>
+  <text x="62" y="397" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" fill="#FFEDD5">Único local autorizado para import.meta.env</text>
+</g>
+<rect x="378" y="130" width="54" height="350" rx="10" fill="#450A0A" fill-opacity="0.7" stroke="#EF4444" stroke-width="1.5"/>
+<text x="405" y="295" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="800" fill="#FCA5A5" transform="rotate(-90 405 295)">G8 · web/ ↛ api/ (nem import type)</text>
+<rect x="450" y="104" width="800" height="404" rx="14" fill="#0D192B" stroke="#22C55E" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="468" y="128" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4ADE80">BACK-END · api/src/ (Express + Prisma + Worker)</text>
+<g filter="url(#sh)">
+  <rect x="470" y="144" width="230" height="106" rx="10" fill="url(#cBlue)" stroke="#60A5FA" stroke-width="1.3"/>
+  <text x="484" y="167" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#93C5FD">http/ (Express)</text>
+<text x="484" y="187" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#E2E8F0">createApp, middlewares,</text>
+<text x="484" y="202" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#E2E8F0">roteadores e mapa AppError</text>
+<text x="484" y="217" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#E2E8F0">Injeção montada em main.ts</text>
+<rect x="484" y="224" width="186.8" height="19" rx="5" fill="#7F1D1D"/><text x="577.4" y="237" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FCA5A5">G4: ↛ prisma / repositories</text>
+</g>
+<g filter="url(#sh)">
+  <rect x="742" y="144" width="240" height="106" rx="10" fill="url(#cGreen)" stroke="#22C55E" stroke-width="1.3"/>
+  <text x="756" y="167" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#86EFAC">services/ (Regras)</text>
+<text x="756" y="187" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#DCFCE7">auth, ticket, attachment,</text>
+<text x="756" y="202" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#DCFCE7">notification, stats, health</text>
+<text x="756" y="217" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#DCFCE7">Puros; lançam AppError</text>
+<rect x="756" y="224" width="199.60000000000002" height="19" rx="5" fill="#7F1D1D"/><text x="855.8" y="237" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FCA5A5">G6: ↛ express / multer / http</text>
+</g>
+<g filter="url(#sh)">
+  <rect x="1016" y="144" width="214" height="106" rx="10" fill="url(#cSlate)" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="1030" y="167" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7DD3FC">jobs/triage-worker.ts</text>
+<text x="1030" y="187" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">Processo separado em</text>
+<text x="1030" y="202" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">process group próprio</text>
+<text x="1030" y="217" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">Triagem em 2º plano</text>
+<rect x="1030" y="224" width="148.4" height="19" rx="5" fill="#0C4A6E"/><text x="1104.2" y="237" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#7DD3FC">AI_MODE=fake | openai</text>
+</g>
+<g filter="url(#sh)">
+  <rect x="470" y="294" width="176" height="104" rx="10" fill="url(#cSlate)" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="484" y="317" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#F8FAFC">domain/</text>
+<text x="484" y="337.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#CBD5E1">AppError, UploadedFile,</text>
+<text x="484" y="351.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#CBD5E1">formatTicketRef (G9)</text>
+<text x="484" y="366.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#CBD5E1">Zero Prisma/Express</text>
+</g>
+<g filter="url(#sh)">
+  <rect x="662" y="294" width="184" height="104" rx="10" fill="url(#cBlue)" stroke="#2DD4BF" stroke-width="1.3"/>
+  <text x="676" y="317" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#5EEAD4">repositories/</text>
+<text x="676" y="337.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#CCFBF1">prisma, user, ticket,</text>
+<text x="676" y="351.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#CCFBF1">reply, attachment, health</text>
+<text x="676" y="366.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#CCFBF1">Único com @prisma/client</text>
+</g>
+<g filter="url(#sh)">
+  <rect x="862" y="294" width="184" height="104" rx="10" fill="url(#cOrange)" stroke="#F97316" stroke-width="1.3"/>
+  <text x="876" y="317" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#FDBA74">integrations/</text>
+<text x="876" y="337.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#FFEDD5">ai-client.ts (fake/openai)</text>
+<text x="876" y="351.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#FFEDD5">Classificação + sugestão</text>
+<rect x="876" y="372" width="142.0" height="19" rx="5" fill="#7C2D12"/><text x="947.0" y="385" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FDBA74">G7: único com openai</text>
+</g>
+<g filter="url(#sh)">
+  <rect x="1062" y="294" width="168" height="104" rx="10" fill="url(#cOrange)" stroke="#F97316" stroke-width="1.3"/>
+  <text x="1076" y="317" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#FDBA74">config/env.ts</text>
+<text x="1076" y="337.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#FFEDD5">Validação Zod</text>
+<text x="1076" y="351.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="400" fill="#FFEDD5">CORS dinâmico</text>
+<rect x="1076" y="372" width="148.4" height="19" rx="5" fill="#7C2D12"/><text x="1150.2" y="385" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FDBA74">G5: único process.env</text>
+</g>
+<rect x="470" y="422" width="760" height="66" rx="10" fill="#0B2922" stroke="#22C55E" stroke-width="1.3"/>
+<rect x="486" y="434" width="122.80000000000001" height="19" rx="5" fill="#064E3B"/><text x="547.4" y="447" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#6EE7B7">SENTINELAS ATIVAS</text>
+<text x="646" y="447" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#DCFCE7">Verificação anti-cegueira a cada execução de npm run gates</text>
+<text x="486" y="472" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" fill="#86EFAC">Confirma que o grafo vê @prisma/client (repositories/), express (http/) e openai (integrations/) — evita Incidente 4</text>
+<path d="M 700 197 L 738 197" stroke="#60A5FA" stroke-width="2" fill="none" marker-end="url(#arrB)"/>
+<path d="M 1016 197 L 986 197" stroke="#22C55E" stroke-width="2" fill="none" marker-end="url(#arrG)"/>
+<path d="M 810 250 L 754 290" stroke="#22C55E" stroke-width="1.8" fill="none" marker-end="url(#arrG)"/>
+<path d="M 890 250 L 950 290" stroke="#F97316" stroke-width="1.8" fill="none" marker-end="url(#arrO)"/>
+<path d="M 558 250 L 558 290" stroke="#60A5FA" stroke-width="1.8" fill="none" marker-end="url(#arrB)"/>
+<rect x="30" y="530" width="1220" height="186" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
+<text x="50" y="556" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#F8FAFC">GATES TRANSVERSAIS EXECUTADOS SEM PARAR NA PRIMEIRA FALHA (npm run gates)</text>
+<rect x="50" y="572" width="286" height="56" rx="8" fill="#132038" stroke="#38BDF8" stroke-width="1.1"/>
+<rect x="60" y="582" width="44" height="20" rx="4" fill="#38BDF8" fill-opacity="0.2"/>
+<text x="82" y="596" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#38BDF8">G1</text>
+<text x="114" y="596" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">TypeScript</text>
+<text x="60" y="617" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#94A3B8">tsc --noEmit em api/ e web/</text>
+<rect x="348" y="572" width="286" height="56" rx="8" fill="#132038" stroke="#38BDF8" stroke-width="1.1"/>
+<rect x="358" y="582" width="44" height="20" rx="4" fill="#38BDF8" fill-opacity="0.2"/>
+<text x="380" y="596" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#38BDF8">G2</text>
+<text x="412" y="596" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">ESLint estrito</text>
+<text x="358" y="617" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#94A3B8">--max-warnings 0 · zero any</text>
+<rect x="646" y="572" width="286" height="56" rx="8" fill="#132038" stroke="#22C55E" stroke-width="1.1"/>
+<rect x="656" y="582" width="44" height="20" rx="4" fill="#22C55E" fill-opacity="0.2"/>
+<text x="678" y="596" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#22C55E">G3</text>
+<text x="710" y="596" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Testes Unitários</text>
+<text x="656" y="617" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#94A3B8">Vitest api/src/**/*.test.ts</text>
+<rect x="944" y="572" width="286" height="56" rx="8" fill="#132038" stroke="#F97316" stroke-width="1.1"/>
+<rect x="954" y="582" width="44" height="20" rx="4" fill="#F97316" fill-opacity="0.2"/>
+<text x="976" y="596" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#F97316">G5</text>
+<text x="1008" y="596" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Env via AST</text>
+<text x="954" y="617" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#94A3B8">Plugin escopo process/meta</text>
+<rect x="50" y="640" width="286" height="56" rx="8" fill="#132038" stroke="#A78BFA" stroke-width="1.1"/>
+<rect x="60" y="650" width="44" height="20" rx="4" fill="#A78BFA" fill-opacity="0.2"/>
+<text x="82" y="664" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#A78BFA">G9</text>
+<text x="114" y="664" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Zero Ciclos</text>
+<text x="60" y="685" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#94A3B8">dependency-cruiser api+web</text>
+<rect x="348" y="640" width="286" height="56" rx="8" fill="#132038" stroke="#F59E0B" stroke-width="1.1"/>
+<rect x="358" y="650" width="44" height="20" rx="4" fill="#F59E0B" fill-opacity="0.2"/>
+<text x="380" y="664" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#F59E0B">G10</text>
+<text x="412" y="664" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Código Morto</text>
+<text x="358" y="685" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#94A3B8">Knip: arquivos/exports/deps</text>
+<rect x="646" y="640" width="286" height="56" rx="8" fill="#132038" stroke="#EF4444" stroke-width="1.1"/>
+<rect x="656" y="650" width="44" height="20" rx="4" fill="#EF4444" fill-opacity="0.2"/>
+<text x="678" y="664" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#EF4444">G11*</text>
+<text x="710" y="664" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Sem Supressão</text>
+<text x="656" y="685" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#94A3B8">Bloqueia eslint/ts-ignore</text>
+<rect x="944" y="640" width="286" height="56" rx="8" fill="#132038" stroke="#EF4444" stroke-width="1.1"/>
+<rect x="954" y="650" width="44" height="20" rx="4" fill="#EF4444" fill-opacity="0.2"/>
+<text x="976" y="664" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" fill="#EF4444">G12*</text>
+<text x="1008" y="664" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Zero Hardcode</text>
+<text x="954" y="685" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.8" fill="#94A3B8">Sem portas 4000/5173/5432</text>
+</svg>

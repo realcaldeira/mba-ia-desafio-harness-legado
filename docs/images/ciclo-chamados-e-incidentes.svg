@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560">
+
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#132238"/>
+    </linearGradient>
+    <linearGradient id="cBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A3254"/>
+      <stop offset="100%" stop-color="#12233C"/>
+    </linearGradient>
+    <linearGradient id="cOrange" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#43230E"/>
+      <stop offset="100%" stop-color="#2B1609"/>
+    </linearGradient>
+    <linearGradient id="cGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F3528"/>
+      <stop offset="100%" stop-color="#0A241B"/>
+    </linearGradient>
+    <linearGradient id="cSlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#131B29"/>
+    </linearGradient>
+    <filter id="sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.38"/>
+    </filter>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F97316"/>
+    </marker>
+  </defs>
+
+<rect width="1280" height="560" rx="16" fill="url(#bg)"/>
+
+  <rect x="0" y="0" width="1280" height="82" fill="#0F172A" fill-opacity="0.9"/>
+  <line x1="0" y1="82" x2="1280" y2="82" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="30" y="19" width="144.4" height="22" rx="11" fill="#F97316" fill-opacity="0.16" stroke="#F97316" stroke-width="1"/>
+  <text x="102.2" y="34" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FB923C">DOMÍNIO &amp; HARNESS</text>
+  <text x="188.4" y="36" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#F8FAFC">Fluxo da Central de Chamados &amp; Evolução por Incidentes</text>
+  <text x="30" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#94A3B8">Comportamento funcional preservado + 6 incidentes reais convertidos em blindagens permanentes (docs/incidentes.md)</text>
+
+<g filter="url(#sh)">
+  <rect x="34" y="106" width="278" height="148" rx="12" fill="url(#cBlue)" stroke="#38BDF8" stroke-width="1.5"/>
+<rect x="48" y="120" width="84.4" height="19" rx="5" fill="#0F172A"/><text x="90.2" y="133" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#38BDF8">1. Abertura</text>
+  <text x="48" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">Cliente</text>
+  <text x="48" y="178" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#38BDF8">cliente@balcao.dev</text>
+<text x="48" y="200" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#CBD5E1">Abre chamado com anexo</text>
+<text x="48" y="215" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#CBD5E1">(.balcao/uploads/)</text>
+</g>
+<path d="M 314 180 L 340 180" stroke="#60A5FA" stroke-width="2.2" fill="none" marker-end="url(#arrB)"/>
+<g filter="url(#sh)">
+  <rect x="344" y="106" width="278" height="148" rx="12" fill="url(#cBlue)" stroke="#F97316" stroke-width="1.5"/>
+<rect x="358" y="120" width="78.0" height="19" rx="5" fill="#0F172A"/><text x="397.0" y="133" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#F97316">2. Triagem</text>
+  <text x="358" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">Worker (2º plano)</text>
+  <text x="358" y="178" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#F97316">AI_MODE=fake | openai</text>
+<text x="358" y="200" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#CBD5E1">Classifica categoria e prioridade</text>
+<text x="358" y="215" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#CBD5E1">via integrations/ai-client.ts</text>
+</g>
+<path d="M 624 180 L 650 180" stroke="#60A5FA" stroke-width="2.2" fill="none" marker-end="url(#arrB)"/>
+<g filter="url(#sh)">
+  <rect x="654" y="106" width="278" height="148" rx="12" fill="url(#cBlue)" stroke="#22C55E" stroke-width="1.5"/>
+<rect x="668" y="120" width="103.60000000000001" height="19" rx="5" fill="#0F172A"/><text x="719.8" y="133" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#22C55E">3. Atendimento</text>
+  <text x="668" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">Atendente</text>
+  <text x="668" y="178" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#22C55E">agente@balcao.dev</text>
+<text x="668" y="200" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#CBD5E1">Assume, usa sugestão de resposta,</text>
+<text x="668" y="215" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#CBD5E1">responde e resolve</text>
+</g>
+<path d="M 934 180 L 960 180" stroke="#60A5FA" stroke-width="2.2" fill="none" marker-end="url(#arrB)"/>
+<g filter="url(#sh)">
+  <rect x="964" y="106" width="278" height="148" rx="12" fill="url(#cBlue)" stroke="#A78BFA" stroke-width="1.5"/>
+<rect x="978" y="120" width="71.6" height="19" rx="5" fill="#0F172A"/><text x="1013.8" y="133" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#A78BFA">4. Gestão</text>
+  <text x="978" y="160" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">Admin</text>
+  <text x="978" y="178" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#A78BFA">admin@balcao.dev</text>
+<text x="978" y="200" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#CBD5E1">Acompanha métricas e estatísticas</text>
+<text x="978" y="215" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#CBD5E1">em StatsPage</text>
+</g>
+<rect x="34" y="284" width="1212" height="250" rx="14" fill="#0D192B" stroke="#F97316" stroke-width="1.4"/>
+<rect x="52" y="298" width="231.60000000000002" height="19" rx="5" fill="#7C2D12"/><text x="167.8" y="311" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FDBA74">FEEDBACK LOOP · docs/incidentes.md</text>
+<text x="322" y="312" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#F8FAFC">6 Incidentes Reais → Blindagens no Harness e no AGENTS.md</text>
+<rect x="52" y="334" width="382" height="82" rx="9" fill="#132038" stroke="#334155" stroke-width="1.1"/>
+<rect x="64" y="346" width="46.0" height="19" rx="5" fill="#431407"/><text x="87.0" y="359" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FB923C">INC-1</text>
+<text x="422" y="359" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#38BDF8">commit e0715cb</text>
+<text x="64" y="382" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E2E8F0">Schema do dep-cruiser + parser Knip 6</text>
+<text x="64" y="397" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E2E8F0">(issue.files)</text>
+<rect x="449" y="334" width="382" height="82" rx="9" fill="#132038" stroke="#334155" stroke-width="1.1"/>
+<rect x="461" y="346" width="46.0" height="19" rx="5" fill="#431407"/><text x="484.0" y="359" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FB923C">INC-2</text>
+<text x="819" y="359" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#38BDF8">commit 3f9adc6</text>
+<text x="461" y="382" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E2E8F0">Refino do knip.json sem falsos positivos na</text>
+<text x="461" y="397" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E2E8F0">raiz/API</text>
+<rect x="846" y="334" width="382" height="82" rx="9" fill="#132038" stroke="#334155" stroke-width="1.1"/>
+<rect x="858" y="346" width="46.0" height="19" rx="5" fill="#431407"/><text x="881.0" y="359" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FB923C">INC-3</text>
+<text x="1216" y="359" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#38BDF8">commit 544732e</text>
+<text x="858" y="382" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E2E8F0">G11 passou a ler comentários // e /* */ com</text>
+<text x="858" y="397" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E2E8F0">espaços</text>
+<rect x="52" y="430" width="382" height="82" rx="9" fill="#132038" stroke="#334155" stroke-width="1.1"/>
+<rect x="64" y="442" width="46.0" height="19" rx="5" fill="#431407"/><text x="87.0" y="455" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FB923C">INC-4</text>
+<text x="422" y="455" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#38BDF8">commit 70700d4</text>
+<text x="64" y="478" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E2E8F0">Removido exclude cego + criadas sentinelas</text>
+<text x="64" y="493" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E2E8F0">G4/G6/G7</text>
+<rect x="449" y="430" width="382" height="82" rx="9" fill="#132038" stroke="#334155" stroke-width="1.1"/>
+<rect x="461" y="442" width="46.0" height="19" rx="5" fill="#431407"/><text x="484.0" y="455" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FB923C">INC-5</text>
+<text x="819" y="455" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#38BDF8">commit 70700d4</text>
+<text x="461" y="478" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E2E8F0">Plugin de escopo da G5 + G7 cobrindo também</text>
+<text x="461" y="493" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E2E8F0">web/</text>
+<rect x="846" y="430" width="382" height="82" rx="9" fill="#132038" stroke="#334155" stroke-width="1.1"/>
+<rect x="858" y="442" width="46.0" height="19" rx="5" fill="#431407"/><text x="881.0" y="455" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FB923C">INC-6</text>
+<text x="1216" y="455" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#38BDF8">commit 70700d4</text>
+<text x="858" y="478" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E2E8F0">Espera do Postgres via TCP (pg_isready -h</text>
+<text x="858" y="493" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#E2E8F0">127.0.0.1)</text>
+</svg>

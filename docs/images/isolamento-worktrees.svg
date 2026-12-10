@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560">
+
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#132238"/>
+    </linearGradient>
+    <linearGradient id="cBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A3254"/>
+      <stop offset="100%" stop-color="#12233C"/>
+    </linearGradient>
+    <linearGradient id="cOrange" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#43230E"/>
+      <stop offset="100%" stop-color="#2B1609"/>
+    </linearGradient>
+    <linearGradient id="cGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F3528"/>
+      <stop offset="100%" stop-color="#0A241B"/>
+    </linearGradient>
+    <linearGradient id="cSlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#131B29"/>
+    </linearGradient>
+    <filter id="sh" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.38"/>
+    </filter>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F97316"/>
+    </marker>
+  </defs>
+
+<rect width="1280" height="560" rx="16" fill="url(#bg)"/>
+
+  <rect x="0" y="0" width="1280" height="82" fill="#0F172A" fill-opacity="0.9"/>
+  <line x1="0" y1="82" x2="1280" y2="82" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="30" y="19" width="122.8" height="22" rx="11" fill="#F97316" fill-opacity="0.16" stroke="#F97316" stroke-width="1"/>
+  <text x="91.4" y="34" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FB923C">MULTI-WORKTREE</text>
+  <text x="166.8" y="36" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#F8FAFC">Execução Paralela Isolada por Cópia (npm run up / down)</text>
+  <text x="30" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#94A3B8">Zero conflito de porta, banco, anexos ou processo — múltiplos agentes e devs trabalham ao mesmo tempo na mesma máquina</text>
+
+
+        <rect x="34" y="112" width="584" height="340" rx="14" fill="#0D192B" stroke="#38BDF8" stroke-width="1.6"/>
+        <rect x="52" y="126" width="97.2" height="19" rx="5" fill="#1E293B"/><text x="100.6" y="139" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#38BDF8">balcao_a1b2c3</text>
+        <text x="194" y="140" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#F8FAFC">Worktree A (ex.: main)</text>
+
+        <rect x="52" y="162" width="266" height="118" rx="10" fill="url(#cBlue)" stroke="#38BDF8" stroke-width="1.2"/>
+        <text x="66" y="185" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7DD3FC">Docker Compose Exclusivo</text>
+        <text x="66" y="206.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#E2E8F0">COMPOSE_PROJECT=balcao_a1b2c3</text>
+<text x="66" y="221.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#E2E8F0">PostgreSQL 16 → localhost:54321</text>
+<text x="66" y="237.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#E2E8F0">Espera via TCP (pg_isready -h 127.0.0.1)</text>
+<text x="66" y="252.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#E2E8F0">Migrations + seed idempotente (upsert)</text>
+
+        <rect x="334" y="162" width="266" height="118" rx="10" fill="url(#cGreen)" stroke="#22C55E" stroke-width="1.2"/>
+        <text x="348" y="185" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#86EFAC">Process Groups Isolados</text>
+        <text x="348" y="206.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#DCFCE7">API Express → http://localhost:40101</text>
+<text x="348" y="221.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#DCFCE7">Front Vite  → http://localhost:51731</text>
+<text x="348" y="237.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#DCFCE7">Worker de triagem (AI_MODE=fake)</text>
+<text x="348" y="252.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#DCFCE7">PIDs gravados em .balcao/runtime.json</text>
+
+        <rect x="52" y="296" width="548" height="138" rx="10" fill="url(#cSlate)" stroke="#475569" stroke-width="1.2"/>
+        <text x="66" y="318" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#F8FAFC">ESTADO LOCAL E REAPROVEITAMENTO (scripts/lib/env-utils.mjs)</text>
+        <text x="66" y="340.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">• UPLOAD_DIR isolado em .balcao/uploads/ (sem /tmp/balcao compartilhado)</text>
+<text x="66" y="356.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">• api/.env e web/.env.local gerados automaticamente com CORS dinâmico</text>
+<text x="66" y="373.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">• Reexecutar npm run up reaproveita portas/processos vivos sem duplicar seed</text>
+<text x="66" y="389.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">• npm run down derruba SOMENTE os containers e process groups desta cópia</text>
+<text x="66" y="406.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">• Hook .githooks/pre-commit ativado automaticamente (roda G1 e G2)</text>
+        
+
+        <rect x="662" y="112" width="584" height="340" rx="14" fill="#0D192B" stroke="#F97316" stroke-width="1.6"/>
+        <rect x="680" y="126" width="97.2" height="19" rx="5" fill="#1E293B"/><text x="728.6" y="139" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#F97316">balcao_d4e5f6</text>
+        <text x="822" y="140" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#F8FAFC">Worktree B (ex.: feature/x)</text>
+
+        <rect x="680" y="162" width="266" height="118" rx="10" fill="url(#cBlue)" stroke="#38BDF8" stroke-width="1.2"/>
+        <text x="694" y="185" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7DD3FC">Docker Compose Exclusivo</text>
+        <text x="694" y="206.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#E2E8F0">COMPOSE_PROJECT=balcao_d4e5f6</text>
+<text x="694" y="221.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#E2E8F0">PostgreSQL 16 → localhost:54322</text>
+<text x="694" y="237.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#E2E8F0">Espera via TCP (pg_isready -h 127.0.0.1)</text>
+<text x="694" y="252.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#E2E8F0">Migrations + seed idempotente (upsert)</text>
+
+        <rect x="962" y="162" width="266" height="118" rx="10" fill="url(#cGreen)" stroke="#22C55E" stroke-width="1.2"/>
+        <text x="976" y="185" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#86EFAC">Process Groups Isolados</text>
+        <text x="976" y="206.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#DCFCE7">API Express → http://localhost:40102</text>
+<text x="976" y="221.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#DCFCE7">Front Vite  → http://localhost:51732</text>
+<text x="976" y="237.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#DCFCE7">Worker de triagem (AI_MODE=fake)</text>
+<text x="976" y="252.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="400" fill="#DCFCE7">PIDs gravados em .balcao/runtime.json</text>
+
+        <rect x="680" y="296" width="548" height="138" rx="10" fill="url(#cSlate)" stroke="#475569" stroke-width="1.2"/>
+        <text x="694" y="318" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#F8FAFC">ESTADO LOCAL E REAPROVEITAMENTO (scripts/lib/env-utils.mjs)</text>
+        <text x="694" y="340.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">• UPLOAD_DIR isolado em .balcao/uploads/ (sem /tmp/balcao compartilhado)</text>
+<text x="694" y="356.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">• api/.env e web/.env.local gerados automaticamente com CORS dinâmico</text>
+<text x="694" y="373.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">• Reexecutar npm run up reaproveita portas/processos vivos sem duplicar seed</text>
+<text x="694" y="389.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">• npm run down derruba SOMENTE os containers e process groups desta cópia</text>
+<text x="694" y="406.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#CBD5E1">• Hook .githooks/pre-commit ativado automaticamente (roda G1 e G2)</text>
+        
+<rect x="34" y="476" width="1212" height="62" rx="12" fill="#0F172A" stroke="#22C55E" stroke-width="1.3"/>
+<text x="640" y="502" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4ADE80">UM ÚNICO COMANDO EM CLONE LIMPO: npm run up</text>
+<text x="640" y="523" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#CBD5E1">npm ci → ativa .githooks/pre-commit → aloca 3 portas livres → sobe Postgres (espera TCP) → migrate + seed idempotente → inicia API, worker e Vite</text>
+</svg>
