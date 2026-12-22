@@ -161,6 +161,10 @@ describe('TicketService', () => {
     expect(all.pageSize).toBe(20)
   })
 
+  it('recusa status repetido na query, como no legado', async () => {
+    await expectAppError(service.list(agent, { status: ['open', 'resolved'] }), 422, 'validation_error')
+  })
+
   it('cliente recebe 404 no chamado de outro cliente', async () => {
     const ticket = await service.create(otherCustomer, valid)
     await expectAppError(service.getById(customer, ticket.id), 404, 'not_found')

@@ -18,22 +18,25 @@ function walkTsFiles(dir, results = []) {
   return results
 }
 
+// Percorre a árvore, e não os tokens do scanner: sozinho, o scanner se perde depois
+// de um template string com `${}` e deixa de ver os comentários seguintes.
 function hasSuppressionComment(content, filePath) {
-  const variant = filePath.endsWith('.tsx') ? ts.LanguageVariant.TSX : ts.LanguageVariant.Standard
-  const scanner = ts.createScanner(ts.ScriptTarget.Latest, false, variant, content)
-  let token = scanner.scan()
-  while (token !== ts.SyntaxKind.EndOfFileToken) {
-    if (
-      token === ts.SyntaxKind.SingleLineCommentTrivia ||
-      token === ts.SyntaxKind.MultiLineCommentTrivia
-    ) {
-      if (SUPPRESSION_TOKEN_REGEX.test(scanner.getTokenText())) {
-        return true
-      }
-    }
-    token = scanner.scan()
+  const kind = filePath.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
+  const sourceFile = ts.createSourceFile(filePath, content, ts.ScriptTarget.Latest, true, kind)
+
+  function visit(node) {
+    if (node.kind === ts.SyntaxKind.JsxText) return false
+    const children = node.getChildren(sourceFile)
+    if (children.length > 0) return children.some(visit)
+    const start = node.getFullStart()
+    const comments = [
+      ...(ts.getTrailingCommentRanges(content, start) ?? []),
+      ...(ts.getLeadingCommentRanges(content, start) ?? []),
+    ]
+    return comments.some(({ pos, end }) => SUPPRESSION_TOKEN_REGEX.test(content.slice(pos, end)))
   }
-  return false
+
+  return visit(sourceFile)
 }
 
 export function runCustomRules(repoRoot) {
