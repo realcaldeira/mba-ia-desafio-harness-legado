@@ -44,11 +44,8 @@ export function createTicketsRouter(ticketService: TicketService, attachmentServ
   router.get(
     '/',
     asyncHandler(async (req, res) => {
-      const query = {
-        status: typeof req.query.status === 'string' ? req.query.status : undefined,
-        page: typeof req.query.page === 'string' ? req.query.page : undefined,
-      }
-      const result = await ticketService.list(getRequestUser(req), query)
+      const { status, page } = req.query
+      const result = await ticketService.list(getRequestUser(req), { status, page })
       res.json({ ...result, items: result.items.map(toTicketJson) })
     }),
   )
